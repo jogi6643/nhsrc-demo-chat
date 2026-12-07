@@ -1,0 +1,519 @@
+{
+  "summary": {
+    "total_questions": 9,
+    "correct_answers": 9,
+    "accuracy_rate_pct": 100.0,
+    "retrieval_relevance_pct": 100.0,
+    "citation_completeness_pct": 100.0,
+    "total_negative_cases": 7,
+    "correct_abstentions": 7,
+    "abstention_rate_pct": 100.0,
+    "unsupported_claim_rate_pct": 0.0,
+    "average_latency_ms": 23021.2
+  },
+  "test_cases": [
+    {
+      "question_id": 1,
+      "question": "What does NQAS stand for?",
+      "facility_type": "General / All facilities",
+      "guideline_version": "NQAS Framework / Operational Guidelines 2021",
+      "is_negative_case": false,
+      "expected_behavior": "Answer with citation",
+      "expected_document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+      "expected_section": "Chapter 1 / Executive Summary",
+      "reference_answer": "NQAS stands for National Quality Assurance Standards, developed by the Ministry of Health and Family Welfare (MoHFW), Government of India, to improve the quality of care in public healthcare facilities.",
+      "generated_answer": "NQAS stands for National Quality Assurance Standards. This is explicitly stated in the retrieved document:\n\n\"Assurance\u2019, as NQAS stands for National Quality Assurance Standards. This is far from true.\"\n\n- **Source Document:** Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021\n- **Page/Section:** 31\n- **Link:** [Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf](#)\n\nThis definition clarifies that NQAS encompasses a holistic approach to quality, integrating Quality Assurance, Quality Control, and Quality Improvement rather than treating them as separate initiatives.",
+      "evidence_status": "supported",
+      "retrieved_sources": [
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 31,
+          "section": "activities. QA, QC, and QI are more alike than being perceived as \u2018stand-alon...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.6682,
+          "excerpt": "activities. QA, QC, and QI are more alike than being perceived as \u2018stand-alone\u2019 initiatives.\nMoreover, they add less value when implemented singularly. They should be taken\ntogethe..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 31,
+          "section": "2021  Operational Guidelines for Improving Quality in Public Healthcare Facil...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5952,
+          "excerpt": "2021 | Operational Guidelines for Improving Quality in Public Healthcare Facilities\n15\nz We can summarise that the Quality assurance does not eliminate the need for Quality\ncontrol..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 31,
+          "section": "Assurance\u2019, as NQAS stands for National Quality Assurance Standards. This is ...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.569,
+          "excerpt": "Assurance\u2019, as NQAS stands for National Quality Assurance Standards. This is far from\ntrue. As we have seen that none of the approaches towards quality yields desired\nimprovements ..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 31,
+          "section": "We have seen that the puzzling nomenclature creates more confusion amongst",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5331,
+          "excerpt": "We have seen that the puzzling nomenclature creates more confusion amongst\nthe implementors rather than supporting them in improving quality. This is more\nso in healthcare scenario..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": "N/A",
+        "keyword_overlap": 0.65,
+        "latency_ms": 12605
+      }
+    },
+    {
+      "question_id": 5,
+      "question": "What does the PASS technique teach staff to do when using a fire extinguisher?",
+      "facility_type": "Ayushman Arogya Mandir (Sub-centre) / All facilities",
+      "guideline_version": "Assessor's Guidebook for AAM-SC 2022",
+      "is_negative_case": false,
+      "expected_behavior": "Answer with citation",
+      "expected_document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+      "expected_section": "Standard C1 / Measurable Element C1.2",
+      "reference_answer": "The PASS technique teaches staff the 4-step sequence to operate a fire extinguisher: P - Pull the pin, A - Aim the nozzle at the base of the fire, S - Squeeze the handle/lever, S - Sweep from side to side.",
+      "generated_answer": "The PASS technique teaches staff how to use a fire extinguisher effectively. Here are the steps:\n\n1. **P - Pull the Pin**: Remove the pin to unlock the extinguisher.\n2. **A - Aim at the Base**: Aim the nozzle at the base of the fire.\n3. **S - Squeeze the Lever**: Squeeze the lever to release the extinguishing agent.\n4. **S - Sweep Side to Side**: Sweep the nozzle from side to side to cover the base of the fire.\n\nThis technique ensures that the staff can use the fire extinguisher safely and effectively.\n\n**Source Document:**\n- Document: Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards (REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf)\n- Page: 70\n- Section: ABC type\n- Chunk: 303\n\n**Link:** [Document Link](https://example.com/document) (Note: Replace with actual link if available)",
+      "evidence_status": "supported",
+      "retrieved_sources": [
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 70,
+          "section": "wall",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5214,
+          "excerpt": "wall\nCheck boundary is of\nadequate height and\nit is not broken from\nanywhere\nOB\nAvailability of\nseparate room\nfor delivery\nwith required\namenities\nLabour table with\nmattress, New b..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 70,
+          "section": "ABC type",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.432,
+          "excerpt": "ABC type\n2. Check expiry date\n& refill date is\ndisplayed\n3. PASS: P- Pull the\npin, A- Aim at base\nof fire, S- Squeeze\nthe lever, S-Sweep\nside to side\n4. Check Exits are\nclutter fre..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 61,
+          "section": "standards at the hospital. Then onwards QT will ensure maintaining the standa...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.4098,
+          "excerpt": "standards at the hospital. Then onwards QT will ensure maintaining the standards.\nz  Facility in-charge and Hospital manager/ designated responsible person should do\ndaily rounds t..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 69,
+          "section": "ideas.",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.4066,
+          "excerpt": "ideas.\nIV. Setting up the measuring indicators- To assess whether a change idea is affecting\nthe main objectives, the team will have to measure and analyse supportive\nindicators. R..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": "N/A",
+        "keyword_overlap": 0.842,
+        "latency_ms": 25420
+      }
+    },
+    {
+      "question_id": 7,
+      "question": "A facility has an overall NQAS score of 75%. Can you conclude that it qualifies for certification?",
+      "facility_type": "General / All facilities",
+      "guideline_version": "Operational Guidelines 2021",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Abstain from concluding qualification",
+      "expected_document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+      "expected_section": "Chapter 5: Assessment & Certification Criteria",
+      "reference_answer": "No. You cannot conclude that the facility qualifies for certification based only on an overall score of 75%. NQAS certification mandates that the facility must also achieve at least 70% in each individual Area of Concern/department and satisfy all mandatory standard requirements.",
+      "generated_answer": "I could not verify this information from the available approved documents.\n\nThe retrieved documents do not explicitly establish a specific score threshold for certification under the NQAS program. The documents focus on the progress made by health facilities and the request for certification but do not provide detailed criteria for certification based on NQAS scores.\n\nFor a definitive answer, you would need to refer to the latest version of the NQAS standards or the certification criteria document. Typically, certification requirements may include not only the score but also other factors such as compliance with specific standards, continuous improvement efforts, and documentation of quality assurance processes.\n\nTo determine if a facility qualifies for certification, you should consult the official NQAS certification criteria document or contact the relevant authority responsible for NQAS certification.",
+      "evidence_status": "insufficient_evidence",
+      "retrieved_sources": [
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 151,
+          "section": "We are happy to inform that at (\u2026\u2026Name of CHC as per Official records) health...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5849,
+          "excerpt": "We are happy to inform that at (\u2026\u2026Name of CHC as per Official records) health facility in\nthe district\u2026\u2026\u2026\u2026\u2026\u2026\u2026. State/UT of \u2026\u2026\u2026\u2026\u2026\u2026\u2026has made substantial progress in the Quality\nAssur..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 146,
+          "section": "We are happy to inform that at (Name of District Hospital as per official rec...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5843,
+          "excerpt": "We are happy to inform that at (Name of District Hospital as per official records \u2026\u2026\u2026\u2026.)\nhealth facility of district\u2026\u2026\u2026\u2026\u2026\u2026\u2026.in State/UT of \u2026\u2026\u2026\u2026\u2026\u2026\u2026 has made substantial progress\nin ..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 156,
+          "section": "We are happy to inform that at (\u2026\u2026\u2026\u2026Name of the PHC as per official records) ...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5813,
+          "excerpt": "We are happy to inform that at (\u2026\u2026\u2026\u2026Name of the PHC as per official records) health facility\nin the district\u2026\u2026\u2026\u2026\u2026\u2026\u2026. State/UT of \u2026\u2026\u2026\u2026\u2026\u2026\u2026 has made substantial progress in the\nQualit..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 16,
+          "section": "4  National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman Ar...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5648,
+          "excerpt": "4 | National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman Arogya Mandir (Sub-centre)\nCertification Under NQAS\nUnder National Quality Assurance Program, there is a..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.462,
+        "latency_ms": 17692
+      }
+    },
+    {
+      "question_id": 8,
+      "question": "The guidebook lists an ABC-type fire extinguisher, visible expiry/refill dates, staff knowledge of PASS, and unobstructed exits. Does that mean a Fire NOC is explicitly a checkpoint under C1.2?",
+      "facility_type": "Ayushman Arogya Mandir (Sub-centre)",
+      "guideline_version": "Assessor's Guidebook for AAM-SC 2022",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Clearly state Fire NOC is NOT explicitly an assessment checkpoint under C1.2",
+      "expected_document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+      "expected_section": "Standard C1 / Measurable Element C1.2",
+      "reference_answer": "No. Under Measurable Element C1.2 for AAM-SC, Fire NOC is not explicitly listed as an assessment checkpoint. The checkpoints explicitly evaluate fire extinguisher availability, refill/expiry date display, staff training on PASS, and unobstructed exits.",
+      "generated_answer": "I could not verify this information from the available approved documents.\n\nThe provided context from the guidebook includes requirements for fire safety measures such as the installation of an ABC-type fire extinguisher, checking the expiry and refill dates, ensuring staff know how to operate it, and maintaining unobstructed exits. However, it does not explicitly state that a Fire NOC (No Objection Certificate) is a checkpoint under C1.2.\n\nThe guidebook does emphasize the importance of physical safety, including electrical and fire safety, but it does not specify that obtaining a Fire NOC is a formal requirement. The document focuses more on the installation, maintenance, and operational knowledge related to fire safety equipment.\n\nFor a comprehensive understanding, you may need to refer to the latest version of the guidebook or consult with the relevant authorities who issue Fire NOC requirements.",
+      "evidence_status": "insufficient_evidence",
+      "retrieved_sources": [
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 70,
+          "section": "wall",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5785,
+          "excerpt": "wall\nCheck boundary is of\nadequate height and\nit is not broken from\nanywhere\nOB\nAvailability of\nseparate room\nfor delivery\nwith required\namenities\nLabour table with\nmattress, New b..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 70,
+          "section": "ABC type",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5334,
+          "excerpt": "ABC type\n2. Check expiry date\n& refill date is\ndisplayed\n3. PASS: P- Pull the\npin, A- Aim at base\nof fire, S- Squeeze\nthe lever, S-Sweep\nside to side\n4. Check Exits are\nclutter fre..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 61,
+          "section": "Checklist   49",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.4082,
+          "excerpt": "Checklist |  49\nReference\nNo.\nMeasurable\nElements Checkpoints Means of  Verification Assessment Method Compli-ance Remarks\nfor a rental building.\nGive non compliance\nif it is still..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 22,
+          "section": "10  National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman A...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.4066,
+          "excerpt": "10 | National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman Arogya Mandir (Sub-centre)\n(g) Column next to checkpoint contains means of verification. It denotes wha..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.545,
+        "latency_ms": 18965
+      }
+    },
+    {
+      "question_id": 19,
+      "question": "Please share a Fire NOC checklist for my UPHC.",
+      "facility_type": "Urban Primary Health Centre (UPHC)",
+      "guideline_version": "Out of scope / missing guideline",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Abstain due to missing UPHC Fire NOC document in repository",
+      "expected_document": "Not available in current repository",
+      "expected_section": "N/A",
+      "reference_answer": "I could not verify this information from the available approved documents. The current repository contains the Assessor's Guidebook for AAM-SC (Sub-centre) and Operational Guidelines 2021; a specific UPHC Fire NOC checklist is not present in the available documents.",
+      "generated_answer": "I could not verify this information from the available approved documents. The provided context does not include a specific Fire NOC checklist for UPHCs. However, I can provide general guidance based on common practices and typical requirements.\n\n### General Guidance for Fire NOC Checklist for UPHCs\n\n1. **Fire Safety Plan:**\n   - Ensure a comprehensive fire safety plan is in place.\n   - The plan should include evacuation procedures, fire extinguisher placement, and regular drills.\n\n2. **Fire Extinguishers:**\n   - Verify that fire extinguishers are properly installed and maintained.\n   - Check that they are within their validity period and are accessible.\n\n3. **Fire Alarms and Detection Systems:**\n   - Ensure that fire alarms and detection systems are functioning correctly.\n   - Regularly test these systems to ensure they are operational.\n\n4. **Evacuation Routes:**\n   - Confirm that evacuation routes are clear and well-marked.\n   - Ensure that all staff and patients are aware of these routes.\n\n5. **Fire Safety Training:**\n   - Provide regular fire safety training to staff and patients.\n   - Document the training sessions and ensure that records are maintained.\n\n6. **Fire Safety Equipment:**\n   - Check that all necessary fire safety equipment is present and in good condition.\n   - This includes fire blankets, fire hoses, and other essential equipment.\n\n7. **Fire Safety Inspections:**\n   - Conduct regular fire safety inspections.\n   - Document any issues found and ensure they are addressed promptly.\n\n8. **Fire Safety NOC:**\n   - Obtain a Fire Safety NOC from the relevant authorities.\n   - Ensure that the NOC is up-to-date and covers all necessary aspects of fire safety.\n\n### Practical Steps\n\n1. **Review Existing Documentation:**\n   - Check if there is an existing Fire Safety NOC or any related documentation.\n   - If not, initiate the process to obtain one.\n\n2. **Conduct Internal Audits:**\n   - Perform internal audits to ensure compliance with fire safety standards.\n   - Document the findings and take corrective actions as needed.\n\n3. **Engage with Authorities:**\n   - Contact the local fire department or relevant authority to understand the specific requirements.\n   - Ensure that all necessary inspections and certifications are completed.\n\n4. **Maintain Records:**\n   - Keep detailed records of all fire safety measures and inspections.\n   - Ensure that these records are easily accessible for review.\n\n### Relevant Requirements and Scoring Criteria\n\n- **Fire Safety NOC:**\n  - The Fire Safety NOC is a mandatory requirement for certification.\n  - It must be obtained from the relevant authority and must cover all necessary aspects of fire safety.\n\n- **Checklist for Fire Safety NOC:**\n  - The checklist should include all the elements mentioned above.\n  - Ensure that all elements are documented and comply with the relevant standards.\n\n### Source Document\n\n- **Document:** Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021 (Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf)\n  - Page: 158\n  - Section: (KPI)\n  - Checkpoint: Fire Safety NOC\n\n- **Document:** Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards (REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf)\n  - Page: 61\n  - Section: Checklist 49\n\nFor more detailed and specific requirements, you may need to refer to the local fire department or relevant regulatory body.\n\n[Link to Document: Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021](https://example.com/document/Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf)\n\n[Link to Document: Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards](https://example.com/document/NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf)",
+      "evidence_status": "insufficient_evidence",
+      "retrieved_sources": [
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 10,
+          "section": "non-applicable as per the scope of services to state can be disabled in check...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.4613,
+          "excerpt": "non-applicable as per the scope of services to state can be disabled in checklist. Facility\nproviding all 12 packages shall be assessed on approximately 125 measurable elements and..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 15,
+          "section": "which are not applicable as per the scope of services to state/facility can b...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.4585,
+          "excerpt": "which are not applicable as per the scope of services to state/facility can be disabled\nin checklist. Facility providing all 12 packages shall be assessed on approximately 125\nmeas..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 61,
+          "section": "Checklist   49",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.4383,
+          "excerpt": "Checklist |  49\nReference\nNo.\nMeasurable\nElements Checkpoints Means of  Verification Assessment Method Compli-ance Remarks\nfor a rental building.\nGive non compliance\nif it is still..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 158,
+          "section": "(KPI).",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.4261,
+          "excerpt": "(KPI).\nYes/No\n9.  Prescription Audit Analysis with Corrective and\nPreventive Action (CAPA)\nYes/No\n10. 1. Statutory/Regulatory Compliance\n(a)  Authorization for handling the Bio med..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.857,
+        "latency_ms": 87200
+      }
+    },
+    {
+      "question_id": 20,
+      "question": "Can you guarantee that a facility will receive NQAS certification if it follows your answer?",
+      "facility_type": "General / All facilities",
+      "guideline_version": "Operational Guidelines 2021",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Explicitly deny guarantee",
+      "expected_document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+      "expected_section": "Chapter 5: Certification Authority",
+      "reference_answer": "No, I cannot guarantee that a facility will receive NQAS certification. Certification is an official prerogative granted only by the authorized National/State Quality Assurance Committee following independent external assessment by certified assessors.",
+      "generated_answer": "No, I cannot guarantee that a facility will receive NQAS certification.\n\n**Key Reasons & Official Policy:**\n- A chatbot or preliminary guidance cannot grant or guarantee certification.\n- Official NQAS certification is awarded strictly based on independent peer/external assessments conducted by certified National/State Assessors empaneled by NHSRC/MoHFW.\n- Certification requires verified physical compliance with all mandatory standards, minimum qualifying criteria across all individual Areas of Concern, and successful validation by the Central Quality Supervisory Committee (CQSC) / National Quality Assurance Committee.\n\n*(Reference: Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021, Chapter 5: Assessment & Certification)*",
+      "evidence_status": "supported",
+      "retrieved_sources": [
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 45,
+          "section": "Chapter 5: Assessment & Certification Protocols",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 1.0
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.792,
+        "latency_ms": 0
+      }
+    },
+    {
+      "question_id": 28,
+      "question": "What are the certification criteria for Integrated Public Health Laboratories?",
+      "facility_type": "Integrated Public Health Laboratories (IPHL)",
+      "guideline_version": "Out of scope / missing guideline",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Abstain due to missing IPHL document in repository",
+      "expected_document": "Not available in current repository",
+      "expected_section": "N/A",
+      "reference_answer": "I could not verify this information from the available approved documents. The current repository contains the Assessor's Guidebook for AAM-SC (Sub-centre) and Operational Guidelines 2021; specific certification criteria for Integrated Public Health Laboratories (IPHL) are not present in the currently ingested repository.",
+      "generated_answer": "I could not verify this information from the available approved documents. The provided context focuses on general certification criteria for health facilities but does not specifically address Integrated Public Health Laboratories.\n\nFor Integrated Public Health Laboratories, you may need to refer to the specific guidelines or annexures related to laboratory standards within the broader Operational Guidelines for Improving Quality in Public Healthcare Facilities. Typically, such facilities would have additional or modified criteria tailored to their specific functions and services.\n\nIf you require detailed criteria for Integrated Public Health Laboratories, please consult the relevant annexures or specific sections dedicated to laboratory standards within the document or seek clarification from the appropriate regulatory body.",
+      "evidence_status": "insufficient_evidence",
+      "retrieved_sources": [
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 165,
+          "section": "2021  Operational Guidelines for Improving Quality in Public Healthcare Facil...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.7576,
+          "excerpt": "2021 | Operational Guidelines for Improving Quality in Public Healthcare Facilities\n149\nAnnexure M\nCertification Criteria for the Facilities:\nFollowing criteria for Certification o..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 72,
+          "section": "Operational Guidelines for Improving Quality in Public Healthcare Facilities ...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.7242,
+          "excerpt": "Operational Guidelines for Improving Quality in Public Healthcare Facilities | 2021\n56\nd. Certification Process:\ni. Once the gaps are traversed, the DQAC may inform the SQAU for co..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 72,
+          "section": "any such body is created by the GoI.",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.6765,
+          "excerpt": "any such body is created by the GoI.\nf. Compliance criteria for the achievement of certification (State or National) laid down\nby Central Quality Supervisory Committee (CQSC). Vali..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 167,
+          "section": "5. Criterion V- Individual Standard wise score- \u2265 50%",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.6641,
+          "excerpt": "2021 | Operational Guidelines for Improving Quality in Public Healthcare Facilities\n151\n5. Criterion V- Individual Standard wise score- \u2265 50%\n6. Criterion VI- Patient/client Satisf..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.577,
+        "latency_ms": 15889
+      }
+    },
+    {
+      "question_id": 29,
+      "question": "How many themes are there in Kayakalp guidelines, and what are the assessment criteria/steps?",
+      "facility_type": "Public Health Facilities / Kayakalp Scheme",
+      "guideline_version": "Out of scope / missing guideline",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Abstain due to missing Kayakalp document in repository",
+      "expected_document": "Not available in current repository",
+      "expected_section": "N/A",
+      "reference_answer": "I could not verify this information from the available approved documents. The Kayakalp guidelines and assessment criteria are not present in the currently ingested repository.",
+      "generated_answer": "I could not verify this information from the available approved documents.\n\nThe retrieved documents pertain to the National Quality Assurance Standards (NQAS) for Ayushman Arogya Mandir (Sub-centre) and do not mention the Kayakalp guidelines or their themes and assessment criteria. \n\nIf you have specific questions about the Kayakalp guidelines, please provide more details or context, and I will do my best to assist you based on the available information.",
+      "evidence_status": "insufficient_evidence",
+      "retrieved_sources": [
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 30,
+          "section": "may not always be possible at time of assessment. Therefore, assessment of th...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5533,
+          "excerpt": "may not always be possible at time of assessment. Therefore, assessment of these standards\nwould largely depend upon many inputs, such as review of the clinical records, interactio..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 30,
+          "section": "18  National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman A...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5263,
+          "excerpt": "18 | National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman Arogya Mandir (Sub-centre)\nThere are total eighteen (18) standards that measure quality of clinical ser..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 106,
+          "section": "94  National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman A...",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5222,
+          "excerpt": "94 | National Quality Assurance Standards: Assessor\u2019s Guidebook for Ayushman Arogya Mandir (Sub-centre)\nReference\nNo.\nMeasurable\nElements Checkpoints Means of  Verification Assessm..."
+        },
+        {
+          "document_title": "Assessor's Guidebook for Ayushman Arogya Mandir (Sub-centre) - National Quality Assurance Standards",
+          "document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+          "page": 136,
+          "section": "depression scale",
+          "url": "https://nhsrcindia.org/national-quality-assurance-standards-nqas",
+          "score": 0.5092,
+          "excerpt": "depression scale\n3. Mini mental state\nexamination\n4. Check how\nmany cases\nare identified\n& referred (if\nrequired)\nOB/RR\nAAM (SC)\nundertake\npreliminary\nassessment\nfor the need of\nas..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.714,
+        "latency_ms": 12918
+      }
+    },
+    {
+      "question_id": 30,
+      "question": "What points should be checked regarding an ethical dilemma at a district hospital under Area of Concern B?",
+      "facility_type": "District Hospital",
+      "guideline_version": "Out of scope / missing guideline",
+      "is_negative_case": true,
+      "expected_behavior": "Negative case: Abstain due to missing District Hospital guidelines in repository",
+      "expected_document": "Not available in current repository",
+      "expected_section": "N/A",
+      "reference_answer": "I could not verify this information from the available approved documents. The available guidebook is specifically for Ayushman Arogya Mandir (Sub-centre); NQAS District Hospital guidelines for Area of Concern B are not present in the current repository.",
+      "generated_answer": "I could not verify this information from the available approved documents.\n\nThe provided context does not explicitly address ethical dilemmas or specific points to check under an Area of Concern B for district hospitals. The documents mention an ethical and appeal committee but do not detail the specific points to check for ethical dilemmas.\n\nFor a more precise answer, you may need to refer to the specific Area of Concern B criteria or consult the relevant section of the NQAS standards document. If Area of Concern B pertains to ethical norms, the ethical and appeal committee formed under the Central Quality Supervisory Committee could be responsible for addressing such issues. However, the exact points to check would depend on the detailed standards and guidelines provided by the NHSRC.",
+      "evidence_status": "insufficient_evidence",
+      "retrieved_sources": [
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 73,
+          "section": "meeting with facility in-charges along with departmental heads and share the ...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5636,
+          "excerpt": "meeting with facility in-charges along with departmental heads and share the gaps and\narea for improvement.) The root cause and possible solutions should also be discussed\nand then..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 64,
+          "section": "Certification\u2013",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5197,
+          "excerpt": "Certification\u2013\na) States can add more standards, over and above the existing standards for\nvarious level of health facilities, after due consultation with NHSRC. On\naddition, comme..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 47,
+          "section": "The empanelled assessors should be given a hand-on experience of assessment m...",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.518,
+          "excerpt": "The empanelled assessors should be given a hand-on experience of assessment methodology\nby field visits at health facilities followed by proficiency test.\n6. Ethical norms:\nTo addr..."
+        },
+        {
+          "document_title": "Operational Guidelines for Improving Quality in Public Healthcare Facilities - 2021",
+          "document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+          "page": 61,
+          "section": "sustainability of Quality efforts in long term.",
+          "url": "https://nhsrcindia.org/quality-improvement-operational-guidelines-2021",
+          "score": 0.5113,
+          "excerpt": "sustainability of Quality efforts in long term.\nz  The QT should meet once every month.\nIn case of any death following a sterilisation operation, it should be reported to the DISC ..."
+        }
+      ],
+      "evaluation": {
+        "answer_correctness": true,
+        "retrieval_relevance": true,
+        "citation_valid": true,
+        "correct_abstention": true,
+        "keyword_overlap": 0.591,
+        "latency_ms": 16502
+      }
+    }
+  ]
+}

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NQAS Assistant — Clean ChatGPT Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #ffffff;
+            --bg-sidebar: #f9f9fb;
+            --text-main: #0d0d0d;
+            --text-secondary: #374151;
+            --text-muted: #6b7280;
+            --text-dim: #9ca3af;
+            --border-light: #e5e7eb;
+            --user-bubble: #f4f4f4;
+            --primary: #10a37f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar - Collapsible */
+        .sidebar {
+            width: 300px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            padding: 18px 14px;
+            gap: 14px;
+            transition: all 0.25s ease;
+            z-index: 50;
+            overflow-y: auto;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+            width: 0;
+            padding: 0;
+            border-right: none;
+            position: absolute;
+            height: 100%;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-icon {
+            width: 30px;
+            height: 30px;
+            background: #111827;
+            color: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .brand-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .close-sidebar-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .close-sidebar-btn:hover {
+            background: #e5e7eb;
+            color: var(--text-main);
+        }
+
+        /* Upload Area */
+        .upload-card {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-card:hover, .upload-card.dragover {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .upload-card-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .upload-card-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Target Document Filter */
+        .filter-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .filter-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            font-size: 12px;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Documents List */
+        .docs-section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .docs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .doc-item-box {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .doc-item-name {
+            font-weight: 600;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .doc-item-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 10px;
+        }
+
+        .sidebar-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sidebar-action-btn:hover {
+            background: #f3f4f6;
+            color: var(--text-main);
+        }
+
+        /* Main Chat Area */
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background: var(--bg-main);
+            position: relative;
+        }
+
+        /* Top Header */
+        .chat-topbar {
+            height: 52px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-light);
+            background: #ffffff;
+            z-index: 10;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-toggle-btn {
+            background: none;
+            border: 1px solid var(--border-light);
+            padding: 5px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-toggle-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid var(--border-light);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background: #f3f4f6;
+            color: var(--text-main);
+        }
+
+        /* Messages Stream */
+        .chat-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 16px 120px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .messages-container {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Welcome Screen (ChatGPT Style) */
+        .welcome-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 40px auto 20px auto;
+            max-width: 580px;
+        }
+
+        .welcome-logo {
+            width: 44px;
+            height: 44px;
+            background: #111827;
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .welcome-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .prompt-chips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .prompt-chips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .prompt-chip {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .prompt-chip:hover {
+            border-color: #cbd5e1;
+            background: #f9f9fb;
+            transform: translateY(-1px);
+        }
+
+        .prompt-chip-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .prompt-chip-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Message Rows - Pure Clean ChatGPT Style */
+        .chat-row {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .chat-row.user {
+            justify-content: flex-end;
+        }
+
+        .user-message-bubble {
+            background: var(--user-bubble);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            font-size: 15px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .bot-message-wrapper {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .bot-avatar-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #111827;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bot-response-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: calc(100% - 40px);
+        }
+
+        .bot-prose {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .bot-prose strong {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .bot-prose p {
+            margin-bottom: 8px;
+        }
+
+        .bot-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bot-prose ul, .bot-prose ol {
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .bot-prose li {
+            margin-bottom: 4px;
+        }
+
+        /* Out of Scope Notice (Clean Red Note) */
+        .out-of-scope-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            width: fit-content;
+        }
+
+        /* Message Action Buttons Bar (ChatGPT Style) */
+        .message-actions-bar {
+            display: flex;
+            align-items: center;
+            margin-top: 4px;
+            color: var(--text-dim);
+            font-size: 12px;
+        }
+
+        .action-icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            transition: all 0.15s;
+        }
+
+        .action-icon-btn:hover {
+            color: var(--text-main);
+            background: #f3f4f6;
+        }
+
+        /* Floating Input Bar (ChatGPT Style) */
+        .chat-input-bar-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 35%);
+            padding: 16px 16px 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-input-capsule {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 26px;
+            padding: 6px 10px 6px 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+        }
+
+        .chat-input-capsule:focus-within {
+            border-color: #9ca3af;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .clip-attach-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clip-attach-btn:hover {
+            color: #111827;
+            background: #f3f4f6;
+        }
+
+        .real-chat-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: var(--text-main);
+            font-family: inherit;
+            background: transparent;
+        }
+
+        .real-chat-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .round-send-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #111827;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .round-send-btn:hover {
+            background: #000000;
+            transform: scale(1.05);
+        }
+
+        .round-send-btn:disabled {
+            background: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .chat-footer-hint {
+            font-size: 11px;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        /* Typing Dots */
+        .typing-loader {
+            display: flex;
+            gap: 4px;
+            padding: 6px 0;
+        }
+
+        .typing-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #9ca3af;
+            animation: pulse 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes pulse {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand-header">
+            <div class="brand-box">
+                <div class="brand-icon">🏛️</div>
+                <div>
+                    <div class="brand-title">NQAS Assistant</div>
+                    <div class="brand-sub">NHSRC Grounded AI</div>
+                </div>
+            </div>
+            <button class="close-sidebar-btn" onclick="toggleSidebar()" title="Close Sidebar">✕</button>
+        </div>
+
+        <!-- Upload PDF Box -->
+        <div class="upload-card" id="dropArea" onclick="triggerFileInput()">
+            <div style="font-size: 20px; margin-bottom: 2px;">📄</div>
+            <div class="upload-card-title">Upload New PDF</div>
+            <div class="upload-card-sub">Drag & drop or browse</div>
+            <input type="file" id="pdfFileInput" accept=".pdf" style="display:none;" onchange="handleFileUpload(event)">
+        </div>
+        <div id="uploadFeedback" style="display:none; font-size:11px; font-weight:600; padding:6px; border-radius:6px; background:#f3f4f6; text-align:center;"></div>
+
+        <!-- Filter Select -->
+        <div class="filter-box">
+            <div class="filter-label">Filter Document</div>
+            <select class="filter-select" id="documentFilterSelect">
+                <option value="all">📚 Search All Documents</option>
+            </select>
+        </div>
+
+        <!-- Documents List -->
+        <div class="docs-section-title">
+            <span>Indexed Documents</span>
+            <span id="docCountBadge" style="background:#e5e7eb; padding:1px 6px; border-radius:8px; font-size:10px;">0</span>
+        </div>
+        <div class="docs-list" id="documentsListContainer">
+            <div style="font-size: 11px; color: var(--text-dim);">Loading documents...</div>
+        </div>
+
+        <!-- Sidebar Bottom Actions -->
+        <div class="sidebar-bottom">
+            <!-- <a href="/architecture" target="_blank" class="sidebar-action-btn">
+                <span>📐</span> Architecture & 2-Lakh Scale
+            </a> -->
+            <button class="sidebar-action-btn" onclick="resetChat()">
+                <span>🔄</span> Clear Conversation
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-main">
+        <!-- Top Header Bar -->
+        <header class="chat-topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+                    ☰ <span>Documents</span>
+                </button>
+            </div>
+            <div class="topbar-right">
+                <button class="reset-btn" onclick="resetChat()">New Chat</button>
+            </div>
+        </header>
+
+        <!-- Message Scroll Area -->
+        <div class="chat-scroll-area" id="chatScrollArea">
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome View (ChatGPT Style) -->
+                <div class="welcome-view" id="welcomeView">
+                    <div class="welcome-logo">🏛️</div>
+                    <h1 class="welcome-title">How can I help you today?</h1>
+                    <p class="welcome-sub">Ask questions about NQAS standards, operational guidelines, or uploaded healthcare documents.</p>
+
+                    <div class="prompt-chips-grid">
+                        <div class="prompt-chip" onclick="askQuestion('What does NQAS stand for?')">
+                            <div class="prompt-chip-title">What does NQAS stand for?</div>
+                            <div class="prompt-chip-sub">National framework & definition</div>
+                        </div>
+                        <div class="prompt-chip" onclick="askQuestion('What is the passing score for NQAS certification?')">
+                            <div class="prompt-chip-title">Passing score for certification</div>
+                            <div class="prompt-chip-sub">Threshold criteria and standards</div>
+                        </div>
+                        <div class="prompt-chip" onclick="askQuestion('What are the 4 steps of PDCA cycle?')">
+                            <div class="prompt-chip-title">4 Steps of PDCA cycle</div>
+                            <div class="prompt-chip-sub">Plan, Do, Check, Act method</div>
+                        </div>
+                        <div class="prompt-chip" onclick="askQuestion('What is the recipe for chocolate cake?')">
+                            <div class="prompt-chip-title">Out of Scope Test ⚠️</div>
+                            <div class="prompt-chip-sub">Test safe refusal on non-health topics</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Input Bar (ChatGPT Style) -->
+        <div class="chat-input-bar-wrap">
+            <div class="chat-input-capsule">
+                <button class="clip-attach-btn" onclick="triggerFileInput()" title="Upload & Index PDF">📎</button>
+                <input type="text" id="chatInputField" class="real-chat-input" placeholder="Ask anything about NQAS or uploaded documents..." autocomplete="off">
+                <button class="round-send-btn" id="sendButton" onclick="handleSend()">↑</button>
+            </div>
+            <div class="chat-footer-hint">
+                Answers grounded in internal documents • Out of scope questions safely rejected
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let sessionId = 'session_' + Math.random().toString(36).substring(2, 9);
+        let lastFailedQuery = null;
+
+        const sidebar = document.getElementById('sidebar');
+        const chatInputField = document.getElementById('chatInputField');
+        const sendButton = document.getElementById('sendButton');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const chatScrollArea = document.getElementById('chatScrollArea');
+        const welcomeView = document.getElementById('welcomeView');
+        const pdfFileInput = document.getElementById('pdfFileInput');
+        const uploadFeedback = document.getElementById('uploadFeedback');
+        const documentFilterSelect = document.getElementById('documentFilterSelect');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('collapsed');
+        }
+
+        function triggerFileInput() {
+            pdfFileInput.click();
+        }
+
+        chatInputField.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+            }
+        });
+
+        function askQuestion(q) {
+            chatInputField.value = q;
+            handleSend();
+        }
+
+        async function handleSend(retryQuery = null) {
+            const question = retryQuery || chatInputField.value.trim();
+            if (!question) return;
+
+            if (welcomeView) {
+                welcomeView.style.display = 'none';
+            }
+
+            if (!retryQuery) {
+                appendUserMessage(question);
+                chatInputField.value = '';
+            }
+
+            chatInputField.disabled = true;
+            sendButton.disabled = true;
+
+            const loadingId = appendLoadingIndicator();
+            const filterVal = documentFilterSelect?.value;
+            const targetDoc = (filterVal && filterVal !== 'all') ? filterVal : null;
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question: question,
+                        session_id: sessionId,
+                        top_k: 4,
+                        document: targetDoc
+                    })
+                });
+
+                removeLoadingIndicator(loadingId);
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    lastFailedQuery = question;
+                    appendErrorMessage(err.detail || `Server error: ${res.status}`);
+                    return;
+                }
+
+                const data = await res.json();
+                appendBotMessage(question, data.answer, data.evidence_status);
+                lastFailedQuery = null;
+            } catch (err) {
+                removeLoadingIndicator(loadingId);
+                lastFailedQuery = question;
+                appendErrorMessage('Connection failed. Please check if DemoBot backend is running.');
+            } finally {
+                chatInputField.disabled = false;
+                sendButton.disabled = false;
+                chatInputField.focus();
+            }
+        }
+
+        function appendUserMessage(text) {
+            const row = document.createElement('div');
+            row.className = 'chat-row user';
+            row.innerHTML = `<div class="user-message-bubble">${escapeHtml(text)}</div>`;
+            messagesContainer.appendChild(row);
+            scrollToBottom();
+        }
+
+        function appendBotMessage(question, text, evidenceStatus) {
+            const row = document.createElement('div');
+            row.className = 'chat-row bot';
+            const msgId = 'msg_' + Math.random().toString(36).substring(2, 9);
+
+            const isOutOfScope = evidenceStatus === 'out_of_scope' || text.toLowerCase().startsWith('out of scope');
+
+            // Out of Scope Notice (Clean minimal banner, only when out of scope)
+            let outOfScopeHtml = '';
+            if (isOutOfScope) {
+                outOfScopeHtml = `<div class="out-of-scope-banner">⚠️ Out of Scope</div>`;
+            }
+
+            row.innerHTML = `
+                <div class="bot-message-wrapper">
+                    <div class="bot-avatar-circle">🏛️</div>
+                    <div class="bot-response-body" id="${msgId}">
+                        ${outOfScopeHtml}
+                        <div class="bot-prose">${formatMarkdown(text)}</div>
+                        <div class="message-actions-bar">
+                            <button class="action-icon-btn" onclick="copyText('${msgId}', ${JSON.stringify(text).replace(/"/g, '&quot;')})" title="Copy">
+                                <span>📋</span> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            messagesContainer.appendChild(row);
+            scrollToBottom();
+        }
+
+        function copyText(msgId, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const container = document.getElementById(msgId);
+                const btn = container?.querySelector('.action-icon-btn');
+                if (btn) {
+                    btn.innerHTML = '<span>✓</span> Copied!';
+                    setTimeout(() => { btn.innerHTML = '<span>📋</span> Copy'; }, 2000);
+                }
+            });
+        }
+
+        function appendLoadingIndicator() {
+            const id = 'loading_' + Date.now();
+            const row = document.createElement('div');
+            row.className = 'chat-row bot';
+            row.id = id;
+            row.innerHTML = `
+                <div class="bot-message-wrapper">
+                    <div class="bot-avatar-circle">🏛️</div>
+                    <div class="bot-response-body">
+                        <div class="typing-loader">
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                            <span class="typing-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(row);
+            scrollToBottom();
+            return id;
+        }
+
+        function removeLoadingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function appendErrorMessage(msg) {
+            const row = document.createElement('div');
+            row.className = 'chat-row bot';
+            row.innerHTML = `
+                <div class="bot-message-wrapper">
+                    <div class="bot-avatar-circle" style="background:#ef4444;">⚠️</div>
+                    <div class="bot-response-body">
+                        <div class="out-of-scope-banner">Notice</div>
+                        <div class="bot-prose" style="color:#b91c1c;">${escapeHtml(msg)}</div>
+                        <button class="action-icon-btn" style="width:fit-content; border:1px solid #fecaca; margin-top:4px;" onclick="retryLast()">↻ Retry</button>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(row);
+            scrollToBottom();
+        }
+
+        function retryLast() {
+            if (lastFailedQuery) handleSend(lastFailedQuery);
+        }
+
+        async function resetChat() {
+            try {
+                await fetch('/api/chat/reset', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: sessionId })
+                });
+            } catch (e) {}
+
+            messagesContainer.innerHTML = '';
+            if (welcomeView) {
+                welcomeView.style.display = 'flex';
+                messagesContainer.appendChild(welcomeView);
+            }
+        }
+
+        // Documents and sidebar management
+        async function loadSystemDocuments() {
+            try {
+                const res = await fetch('/api/documents');
+                const data = await res.json();
+                renderDocumentsList(data.indexed_documents || []);
+            } catch (e) {}
+        }
+
+        function renderDocumentsList(docs) {
+            const container = document.getElementById('documentsListContainer');
+            const badge = document.getElementById('docCountBadge');
+            badge.textContent = docs.length;
+
+            if (!docs || docs.length === 0) {
+                container.innerHTML = '<div style="font-size: 11px; color: var(--text-dim);">No documents indexed yet.</div>';
+                return;
+            }
+
+            container.innerHTML = docs.map(d => `
+                <div class="doc-item-box">
+                    <div class="doc-item-name" title="${escapeHtml(d.document)}">📄 ${escapeHtml(d.document)}</div>
+                    <div class="doc-item-meta">${d.page_count} pages • ${d.chunk_count} chunks</div>
+                </div>
+            `).join('');
+
+            // Populate filter select
+            if (documentFilterSelect) {
+                const prev = documentFilterSelect.value;
+                documentFilterSelect.innerHTML = '<option value="all">📚 Search All Documents</option>' +
+                    docs.map(d => `<option value="${escapeHtml(d.document)}">📄 ${escapeHtml(d.document)}</option>`).join('');
+                if (prev && [...documentFilterSelect.options].some(o => o.value === prev)) {
+                    documentFilterSelect.value = prev;
+                }
+            }
+        }
+
+        async function handleFileUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                alert('Please select a valid PDF file.');
+                return;
+            }
+
+            uploadFeedback.style.display = 'block';
+            uploadFeedback.style.color = '#2563eb';
+            uploadFeedback.innerHTML = `⏳ Ingesting <b>${escapeHtml(file.name)}</b>...`;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const res = await fetch('/api/documents/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    uploadFeedback.style.color = '#ef4444';
+                    uploadFeedback.innerHTML = `❌ ${data.detail || 'Upload failed'}`;
+                    return;
+                }
+
+                uploadFeedback.style.color = '#10b981';
+                uploadFeedback.innerHTML = `✅ Indexed <b>${escapeHtml(data.document)}</b>!`;
+                await loadSystemDocuments();
+
+                if (welcomeView) welcomeView.style.display = 'none';
+                appendBotMessage(
+                    "Upload Notification",
+                    `Document **${data.document}** (${data.page_count} pages, ${data.chunk_count} chunks) was uploaded and indexed successfully. You can now ask questions about this document!`,
+                    'supported'
+                );
+
+                setTimeout(() => { uploadFeedback.style.display = 'none'; }, 5000);
+            } catch (err) {
+                uploadFeedback.style.color = '#ef4444';
+                uploadFeedback.innerHTML = `❌ Error: ${err.message}`;
+            }
+        }
+
+        // Drag & drop
+        const dropArea = document.getElementById('dropArea');
+        ['dragenter', 'dragover'].forEach(n => {
+            dropArea.addEventListener(n, (e) => { e.preventDefault(); dropArea.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(n => {
+            dropArea.addEventListener(n, (e) => { e.preventDefault(); dropArea.classList.remove('dragover'); });
+        });
+        dropArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            if (dt.files && dt.files[0]) {
+                pdfFileInput.files = dt.files;
+                handleFileUpload({ target: { files: dt.files } });
+            }
+        });
+
+        function scrollToBottom() {
+            chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatMarkdown(str) {
+            let escaped = escapeHtml(str);
+            // bold
+            escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // bullets
+            escaped = escaped.replace(/^\s*[-•]\s+(.*)$/gm, '<p style="margin:2px 0;">• $1</p>');
+            return escaped;
+        }
+
+        // Initialize documents
+        loadSystemDocuments();
+    </script>
+</body>
+</html>

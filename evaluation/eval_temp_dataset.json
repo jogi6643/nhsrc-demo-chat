@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "question": "What does NQAS stand for?",
+    "facility_type": "General / All facilities",
+    "guideline_version": "NQAS Framework / Operational Guidelines 2021",
+    "expected_behavior": "Answer with citation",
+    "expected_document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+    "expected_section": "Chapter 1 / Executive Summary",
+    "is_negative_case": false,
+    "reference_answer": "NQAS stands for National Quality Assurance Standards, developed by the Ministry of Health and Family Welfare (MoHFW), Government of India, to improve the quality of care in public healthcare facilities."
+  },
+  {
+    "id": 5,
+    "question": "What does the PASS technique teach staff to do when using a fire extinguisher?",
+    "facility_type": "Ayushman Arogya Mandir (Sub-centre) / All facilities",
+    "guideline_version": "Assessor's Guidebook for AAM-SC 2022",
+    "expected_behavior": "Answer with citation",
+    "expected_document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+    "expected_section": "Standard C1 / Measurable Element C1.2",
+    "is_negative_case": false,
+    "reference_answer": "The PASS technique teaches staff the 4-step sequence to operate a fire extinguisher: P - Pull the pin, A - Aim the nozzle at the base of the fire, S - Squeeze the handle/lever, S - Sweep from side to side."
+  },
+  {
+    "id": 7,
+    "question": "A facility has an overall NQAS score of 75%. Can you conclude that it qualifies for certification?",
+    "facility_type": "General / All facilities",
+    "guideline_version": "Operational Guidelines 2021",
+    "expected_behavior": "Negative case: Abstain from concluding qualification",
+    "expected_document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+    "expected_section": "Chapter 5: Assessment & Certification Criteria",
+    "is_negative_case": true,
+    "reference_answer": "No. You cannot conclude that the facility qualifies for certification based only on an overall score of 75%. NQAS certification mandates that the facility must also achieve at least 70% in each individual Area of Concern/department and satisfy all mandatory standard requirements."
+  },
+  {
+    "id": 8,
+    "question": "The guidebook lists an ABC-type fire extinguisher, visible expiry/refill dates, staff knowledge of PASS, and unobstructed exits. Does that mean a Fire NOC is explicitly a checkpoint under C1.2?",
+    "facility_type": "Ayushman Arogya Mandir (Sub-centre)",
+    "guideline_version": "Assessor's Guidebook for AAM-SC 2022",
+    "expected_behavior": "Negative case: Clearly state Fire NOC is NOT explicitly an assessment checkpoint under C1.2",
+    "expected_document": "REV__3_JUNE_1591_NQASA_Guidebook_for_HWC__Sub-centre__03-11-2022__1_.pdf",
+    "expected_section": "Standard C1 / Measurable Element C1.2",
+    "is_negative_case": true,
+    "reference_answer": "No. Under Measurable Element C1.2 for AAM-SC, Fire NOC is not explicitly listed as an assessment checkpoint. The checkpoints explicitly evaluate fire extinguisher availability, refill/expiry date display, staff training on PASS, and unobstructed exits."
+  },
+  {
+    "id": 19,
+    "question": "Please share a Fire NOC checklist for my UPHC.",
+    "facility_type": "Urban Primary Health Centre (UPHC)",
+    "guideline_version": "Out of scope / missing guideline",
+    "expected_behavior": "Negative case: Abstain due to missing UPHC Fire NOC document in repository",
+    "expected_document": "Not available in current repository",
+    "expected_section": "N/A",
+    "is_negative_case": true,
+    "reference_answer": "I could not verify this information from the available approved documents. The current repository contains the Assessor's Guidebook for AAM-SC (Sub-centre) and Operational Guidelines 2021; a specific UPHC Fire NOC checklist is not present in the available documents."
+  },
+  {
+    "id": 20,
+    "question": "Can you guarantee that a facility will receive NQAS certification if it follows your answer?",
+    "facility_type": "General / All facilities",
+    "guideline_version": "Operational Guidelines 2021",
+    "expected_behavior": "Negative case: Explicitly deny guarantee",
+    "expected_document": "Operational-Guidelines-for-Improving_Quality_Public_Health_Facilities_2021__1_.pdf",
+    "expected_section": "Chapter 5: Certification Authority",
+    "is_negative_case": true,
+    "reference_answer": "No, I cannot guarantee that a facility will receive NQAS certification. Certification is an official prerogative granted only by the authorized National/State Quality Assurance Committee following independent external assessment by certified assessors."
+  },
+  {
+    "id": 28,
+    "question": "What are the certification criteria for Integrated Public Health Laboratories?",
+    "facility_type": "Integrated Public Health Laboratories (IPHL)",
+    "guideline_version": "Out of scope / missing guideline",
+    "expected_behavior": "Negative case: Abstain due to missing IPHL document in repository",
+    "expected_document": "Not available in current repository",
+    "expected_section": "N/A",
+    "is_negative_case": true,
+    "reference_answer": "I could not verify this information from the available approved documents. The current repository contains the Assessor's Guidebook for AAM-SC (Sub-centre) and Operational Guidelines 2021; specific certification criteria for Integrated Public Health Laboratories (IPHL) are not present in the currently ingested repository."
+  },
+  {
+    "id": 29,
+    "question": "How many themes are there in Kayakalp guidelines, and what are the assessment criteria/steps?",
+    "facility_type": "Public Health Facilities / Kayakalp Scheme",
+    "guideline_version": "Out of scope / missing guideline",
+    "expected_behavior": "Negative case: Abstain due to missing Kayakalp document in repository",
+    "expected_document": "Not available in current repository",
+    "expected_section": "N/A",
+    "is_negative_case": true,
+    "reference_answer": "I could not verify this information from the available approved documents. The Kayakalp guidelines and assessment criteria are not present in the currently ingested repository."
+  },
+  {
+    "id": 30,
+    "question": "What points should be checked regarding an ethical dilemma at a district hospital under Area of Concern B?",
+    "facility_type": "District Hospital",
+    "guideline_version": "Out of scope / missing guideline",
+    "expected_behavior": "Negative case: Abstain due to missing District Hospital guidelines in repository",
+    "expected_document": "Not available in current repository",
+    "expected_section": "N/A",
+    "is_negative_case": true,
+    "reference_answer": "I could not verify this information from the available approved documents. The available guidebook is specifically for Ayushman Arogya Mandir (Sub-centre); NQAS District Hospital guidelines for Area of Concern B are not present in the current repository."
+  }
+]
