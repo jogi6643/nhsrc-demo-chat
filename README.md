@@ -1,6 +1,15 @@
-# DemoBot — PDF-Based Document-Grounded AI Assistant
+# NHSRC Demo Chat — NQAS Document-Grounded AI Assistant
 
-DemoBot is an AI assistant built on **FastAPI**, **Llama 3.2 (3B)**, and **Nomic Embed Text** (via Ollama) that extracts, indexes, and answers questions based strictly on PDF documents with source citations.
+**NHSRC Demo Chat** is a local, privacy-first **RAG (Retrieval-Augmented Generation)** chatbot built for **NQAS (National Quality Assurance Standards)** and NHSRC healthcare guidelines. Powered by **FastAPI**, **Ollama (`qwen2.5:7b` / `llama3.2:3b`)**, and **Nomic Embed Text**, it delivers a clean, **ChatGPT-like user experience** while staying 100% grounded in approved official PDF documents.
+
+> ### About This Chat (Key Highlights)
+> - **ChatGPT-Style Clean Experience:** Simple white-background conversational UI that gives short, direct, easy-to-read answers without cluttered headings or bulky source blocks.
+> - **Strictly Document-Grounded (Zero Hallucination):** Answers are generated *only* from the indexed NHSRC/NQAS PDF manuals. It never fabricates standards, scores, or criteria.
+> - **Strict Out-of-Scope Protection:** Any question outside the approved healthcare documents (such as general trivia, coding, or unrelated topics) is strictly rejected with: *"Out of scope: This information is not found in the approved NQAS documents."*
+> - **Hybrid Search Engine:** Combines dense vector similarity (`nomic-embed-text`) with lexical keyword overlap and exact-phrase boosting for accurate retrieval across large policy manuals.
+> - **English & Hindi Support:** Supports questions in both English and Hindi (including cross-lingual search translation) and responds naturally in the user's language.
+> - **Live PDF Upload & Auto-Indexing:** Upload new guidelines or policy PDFs anytime via the UI or `/api/documents/upload`, and the assistant immediately embeds and answers from them.
+> - **100% Local & Private:** Runs completely offline/locally using Ollama—no external cloud LLM APIs or data sharing required.
 
 ---
 
